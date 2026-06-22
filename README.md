@@ -1,12 +1,73 @@
 # adhikkadam_2511363_part1_data_cleaning
 
-- Problem summary
-- Dataset description
+- **Problem summary -** The company has exported order-level sales data from multiple internal systems. The raw dataset contains issues such as inconsistent text formatting, date format problems, duplicate records, missing values, invalid discounts, calculation mismatches, and order status inconsistencies. Task is to clean the dataset, validate the business rules, document all issues found, and create summary reports using Excel.
+ 
+- **Dataset description -**
+    - row_orders sheet contains order transactional data as following
+        - Total 932 orders with 21 columns providing all details about order as following.
+        - Missing Values: There are missing entries in the region (26 missing), ship_mode (22 missing), and discount (18 missing) columns.
+            - Order Information (order_id, order_date, ship_date, ship_mode, payment_status, order_status)
+            - Customer Information (customer_id, name, region, state, city)
+            - Production Information (category, sub-category, product_name, segment, discount)
+            - Financial / Numericals (sales, cost, profit)
+    - business_rules sheet contains 10-rule framework for how to clean, validate, and process the raw data.
 - Tools used
-- Cleaning steps performed
-- Business rules applied
-- Summary of data quality issues found
-- Summary of final pivot reports
-- Key business insights
-- Assumptions and limitations
-- Screenshots included
+    - Microsoft Excel - various formulas for cleaning and pivote charts, trend charts
+    - VS Code - updating .md files and check-in details to repo from local drive
+    - github - repo holding assignment response data
+- **Cleaning steps performed**
+    - TRIM used to replace any leading and trailing spaces
+    - Find and replace used to remove double spacing to single
+    - Used PROPER function to get the case corrected if any
+    - Using text to column, Text split and Date functions got order_date and ship_date column data fixed as common format *M/D/YYYY
+    - Exactly identical duplicate 3 orders deleted from dataset
+    - duplicate 2 orders are identical except sales and order_status values are flagged for review (4 records)
+- **Business rules applied**
+    - Missing region
+    - Missing ship_mode
+    - Ship date before order date
+    - Duplicates - remove identical copies, flag conflicting
+    - Discount - flag negative and high discounts as invalid
+    - Missing discount 
+    - Date sequence
+    - Cancelled/Failed/Refunded
+    - Calculated fields
+    - Documentation
+    
+- **Summary of data quality issues found**
+    - region missing	27 records
+    - ship_mode missing	22 records
+    - discount missing	18 records
+    - Date mixed formatting of text and date 
+        - order_date 142 records
+        - ship_date 158 records
+    - ship_date before order_date 203 records
+    - Duplicate orders 10 records (5 unquie orders)
+    - Negative discounts 17 records
+
+- **Summary of final pivot reports**
+    - pivote_summary.xlsx file has all data presented in quick and easy analysis way
+        - Sales and Profit by region
+        - Order count by ship_mode
+        - Profit margin by customer segment
+        - Monthly sales trend for completed orders (ignoring failed / cancelled)
+        - Sales and profit by category and sub-category
+        - Refunded/cancelled/failed orders by region
+        
+- **Key business insights**
+    - West region is contributing highest in the profit margins followed by East, South and North
+    - Standard class shipping mode seems to be more preferred with close margin along with other modes
+    - Small Business customer segment has highest profit margins followed by Home Office and Corporate. Whereas end consumers profit margins are low
+    - As per previous 2 years trend Dec month seems to have highest sales. However last year Dec 2025 shows huge dip in sales. This will need further investigation
+- **Assumptions and limitations**
+    - Remarks column added the end of sheet to note down specific observations
+    - All observation as regarding single order as combined together with "~" sign
+    - Flagged order_date and ship_date records/column with yellow background which were not recognized originally
+    - Multiple manual opearations accepted using excel functions to correct date data (order_date and ship_date). Also the corrected records flagged as warning and not invalid 
+    - Assuming discount 0% up to 65% allowed range and anything above invalid
+    - All calculated new columns are highlighted with orange colour heading text.
+- **Screenshots included**
+    - raw_data_preview.png
+    - cleaned_data_preview.png
+    - pivot_summary_1.png
+    - pivot_summary_2.png

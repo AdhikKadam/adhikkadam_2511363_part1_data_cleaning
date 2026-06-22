@@ -2,7 +2,7 @@
     - Double spacing in 2 words for customer_name, segment, category, ship_mode
     - region values missing
     - ship_mode values missing
-    - order_date and ship_date values formatting issues
+    - order_date and ship_date values formatting issues (mixed formatting)
     - ship_date before order_date
     - duplicate orders identified
     - negative and high discount records identified
@@ -29,7 +29,7 @@
     - duplicate orders - 3 identical records removed 
 - ### Records flagged, if any
     - Remarks added and reords/columns flagged as yellow background
-        - region missing warning flagged - 27 records
+        - region missing warning flagged - 26 records
         - ship_mode missing warning flagged - 22 records
         - order_date not recognized warning flagged - 142 records
         - ship_date not recognized warning flagged - 158 records
