@@ -4,7 +4,8 @@
     - ship_mode values missing
     - order_date and ship_date values formatting issues
     - ship_date before order_date
-    - duplicate order identified
+    - duplicate orders identified
+    - negative and high discount records identified
 - ### Cleaning actions performed
     - TRIM used to replace any leading and trailing spaces
     - Find and replace used to remove double spacing to single
@@ -16,11 +17,16 @@
     - Missing region
     - Missing ship_mode
     - Ship date before order date
+    - Duplicates - remove identical copies, flag conflicting
+    - Discount - flag negative and high discounts as invalid
 - ### Assumptions made
     - Remarks column added the end of sheet to note down specific observations
     - Flagged order_date and ship_date records/column with yellow background which were not recognized originally
     - Multiple manual opearations accepted using excel functions to correct date data (order_date and ship_date). Also the corrected records flagged as warning and not invalid 
+    - Assuming discount 0% up to 65% allowed range and anything above invalid
+    - All calculated new columns are highlighted with orange colour heading text.
 - ### Records removed, if any
+    - duplicate orders - 3 identical records removed 
 - ### Records flagged, if any
     - Remarks added and reords/columns flagged as yellow background
         - region missing warning flagged - 27 records
