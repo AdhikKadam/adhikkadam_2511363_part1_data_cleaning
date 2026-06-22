@@ -1,0 +1,34 @@
+- ### List of issues found
+    - Double spacing in 2 words for customer_name, segment, category, ship_mode
+    - region values missing
+    - ship_mode values missing
+    - order_date and ship_date values formatting issues
+    - ship_date before order_date
+    - duplicate order identified
+- ### Cleaning actions performed
+    - TRIM used to replace any leading and trailing spaces
+    - Find and replace used to remove double spacing to single
+    - Used PROPER function to get the case corrected if any
+    - Using text to column, Text split and Date functions got order_date and ship_date column data fixed as common format *M/D/YYYY
+    - Exactly identical duplicate 3 orders deleted from dataset
+    - duplicate 2 orders are identical except sales and order_status values are flagged for review (4 records)
+- ### Business rules applied
+    - Missing region
+    - Missing ship_mode
+    - Ship date before order date
+- ### Assumptions made
+    - Remarks column added the end of sheet to note down specific observations
+    - Flagged order_date and ship_date records/column with yellow background which were not recognized originally
+    - Multiple manual opearations accepted using excel functions to correct date data (order_date and ship_date). Also the corrected records flagged as warning and not invalid 
+- ### Records removed, if any
+- ### Records flagged, if any
+    - Remarks added and reords/columns flagged as yellow background
+        - region missing warning flagged - 27 records
+        - ship_mode missing warning flagged - 22 records
+        - order_date not recognized warning flagged - 142 records
+        - ship_date not recognized warning flagged - 158 records
+        - ship date before order date invalid flagged - 203 records
+        - duplicate order_id for review invalid flagged - 4 records
+    
+- ### Limitations of your cleaning process
+    - dates cleaning is not possible with single fuction/operation, but with multiple operations I could get the data corrected
